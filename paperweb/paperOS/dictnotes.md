@@ -4,6 +4,7 @@ NOTES ON DICTIONARIES
 Principal Use Cases for Dictionaries
 ------------------------------------
 
+
 Passing keyword arguments
     Typically, one read and one write for 1 to 3 elements.
     Occurs frequently in normal python code.
