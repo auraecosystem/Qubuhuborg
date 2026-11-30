@@ -10,7 +10,7 @@ title: 'Onboard your agent to Vercel'
 url: https://vercel.com/get-started.md
 ---
 
-# Set up Vercel for your AI coding agent
+# Set up Vercel for your AI coding agent 
 
 Use this playbook to prepare the current agent for Vercel. Install the CLI, guidance, and MCP connection once; link individual projects only when project operations require it.
 
