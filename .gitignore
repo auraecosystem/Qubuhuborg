@@ -1,0 +1,29 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# JavaScript / Nuxt
+node_modules/
+.nuxt/
+.output/
+.nitro/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local build/test outputs
+coverage/
+*.xctestrun
