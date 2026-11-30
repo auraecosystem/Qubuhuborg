@@ -70,6 +70,11 @@ The tracked `tests/` directory contains an `.xctestrun` artifact, not a conventi
 
 The repository has no root license file. Some files contain explicit third-party copyright/license headers, while other substantial implementation or documentation files have unclear provenance. In particular, investigate the HTTP-client files and imported documentation before redistribution or consolidation. Preserve all existing notices and do not assume that a file is original merely because it is stored in this repository.
 
+
+### Medium — main branch has no protection rules
+
+GitHub reports that `main` is not protected and has no required status checks. This permits direct updates without a pull request or passing CI requirement. Once the project has reliable validation workflows, enable branch protection or a repository ruleset requiring pull requests and the relevant checks. Do not require checks that do not yet exist.
+
 ### Medium — project identity and boundaries are unclear
 
 The repository mixes several possible product areas:
