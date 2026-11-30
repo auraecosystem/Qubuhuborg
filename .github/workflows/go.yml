@@ -1,28 +1,41 @@
-# This workflow will build a golang project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
-
+# Go validation is enabled only when the repository has a real root Go module.
+# Placeholder files in subdirectories are not treated as a Go application.
 name: Go
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
-
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Go
-      uses: actions/setup-go@v4
-      with:
-        go-version: '1.20'
+      - name: Detect root Go module
+        id: module
+        shell: bash
+        run: |
+          if [ -s go.mod ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No non-empty root go.mod; Go build and tests are intentionally skipped."
+          fi
 
-    - name: Build
-      run: go build -v ./...
+      - name: Set up Go
+        if: steps.module.outputs.present == 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
 
-    - name: Test
-      run: go test -v ./...
+      - name: Build
+        if: steps.module.outputs.present == 'true'
+        run: go build -v ./...
+
+      - name: Test
+        if: steps.module.outputs.present == 'true'
+        run: go test -v ./...
