@@ -9,7 +9,7 @@ only)](https://img.shields.io/conda/vn/fastai/fastai?color=seagreen&label=conda%
 ![docs](https://github.com/fastai/fastai/workflows/docs/badge.svg)
 
 ## Installing
-
+ 
 You can use fastai without any installation by using [Google
 Colab](https://colab.research.google.com/). In fact, every page of this
 documentation is also available as an interactive notebook - click “Open
